@@ -8,7 +8,11 @@ import solarService from "../../assets/solar_service.webp";
 import batteryService from "../../assets/battery_service.webp";
 
 const services = [
-  [evService, "EV Services", "Scooters, E-Rickshaw, Electric Cargo & More"],
+  [
+    evService,
+    "EV Services",
+    "Cars, Scooters, E-Rickshaw, Electric Cargo & More",
+  ],
   [
     droneService,
     "Drone Services",
@@ -43,7 +47,7 @@ const ServicesSection = () => {
           className="
             relative
             overflow-hidden
-            rounded-[4px]
+            rounded-sm
             bg-gradient-to-br
             from-[#075f45]
             via-[#034e37]
@@ -172,40 +176,61 @@ const ServicesSection = () => {
               <article
                 key={title}
                 className="
+                    group
+                    relative
+                    flex
                     min-w-0
-                    rounded-[5px]
+                    flex-col
+                    rounded-md
                     border border-brand-10 bg-white
                     p-2
                     shadow-[0_1px_4px_rgba(21,38,39,0.04)]
-                    transition-shadow
+                    transition-all
                     duration-200
-                    hover:shadow-[0_4px_12px_rgba(21,38,39,0.08)]
+                    ease-out
+
+                    hover:-translate-y-1
+                    hover:border-brand-60/50
+                    hover:shadow-[0_10px_24px_rgba(3,78,55,0.12)]
+
+                    focus-within:border-brand-60
+                    focus-within:ring-2
+                    focus-within:ring-brand-60/30
                   "
               >
                 {/* Image */}
 
                 <div
                   className="
+                      relative
                       flex
-                      h-[112px]
-
-                      sm:h-[100px]
-                      lg:h-[112px]
+                      h-37.5
                       w-full
                       items-center
                       justify-center
                       overflow-hidden
-                      rounded-[3px]
-                      bg-[#f4f8f6]
+                      rounded-sm
+                      bg-[radial-gradient(circle_at_50%_55%,#ffffff_0%,#eef5f1_60%,#e1ece6_100%)]
+
+                      sm:h-32
+                      lg:h-35
                     "
                 >
                   <img
                     src={image}
-                    alt={title}
+                    alt=""
+                    loading="lazy"
                     className="
                         h-full
                         w-full
-                        object-cover
+                        scale-[1.18]
+                        object-contain
+                        mix-blend-multiply
+                        drop-shadow-[0_6px_8px_rgba(21,38,39,0.18)]
+                        transition-transform
+                        duration-300
+                        ease-out
+                        group-hover:scale-[1.28]
                       "
                   />
                 </div>
@@ -214,17 +239,31 @@ const ServicesSection = () => {
 
                 <h3
                   className="
-                      mt-2
-                      min-h-[28px]
+                      mt-2.5
+                      px-0.5
                       text-[14px]
                       font-black
                       leading-[1.2]
-                      text-[#152627]
+                      text-brand-ink
+                      transition-colors
+                      group-hover:text-brand-70
 
                       sm:text-[15px]
                     "
                 >
-                  {title}
+                  {/* Whole card is clickable via this stretched link */}
+                  <Link
+                    to="/our-services"
+                    className="
+                        outline-none
+                        after:absolute
+                        after:inset-0
+                        after:rounded-md
+                        after:content-['']
+                      "
+                  >
+                    {title}
+                  </Link>
                 </h3>
 
                 {/* Description */}
@@ -232,37 +271,45 @@ const ServicesSection = () => {
                 <p
                   className="
                       mt-1
-                      min-h-[38px]
+                      flex-1
+                      px-0.5
                       text-[13px]
                       leading-[1.4]
-                      text-[#687675]
-
-                      sm:text-[13px]
+                      text-brand-ink/60
                     "
                 >
                   {description}
                 </p>
 
-                {/* Link */}
+                {/* CTA (visual only; the card link above handles clicks) */}
 
-                <Link
-                  to="/our-services"
+                <span
+                  aria-hidden="true"
                   className="
-                      mt-2
-                      inline-flex
+                      mt-3
+                      flex
                       items-center
+                      justify-between
+                      rounded-sm
+                      bg-brand-5
+                      px-2.5
+                      py-1.5
                       text-[13px]
                       font-black
-                      text-[#0b6f4f]
+                      text-brand-70
                       transition-colors
-                      hover:text-[#034e37]
+                      duration-200
 
-                      sm:text-[13px]
+                      group-hover:bg-brand-70
+                      group-hover:text-white
                     "
                 >
                   Know More
-                  <span className="ml-1 text-[13px]">→</span>
-                </Link>
+                  <ArrowRight
+                    size={15}
+                    className="transition-transform duration-200 group-hover:translate-x-1"
+                  />
+                </span>
               </article>
             ))}
           </div>
