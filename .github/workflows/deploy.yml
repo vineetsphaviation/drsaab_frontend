@@ -1,0 +1,33 @@
+name: Deploy frontend to production
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and deploy on EC2
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pull, build, and publish on EC2
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+
+            cd /home/ubuntu/frontend/drsaab_frontend
+            git pull --ff-only origin main
+            npm ci
+            npm run build
+            sudo rsync -a --delete dist/ /var/www/drsaab/
