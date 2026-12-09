@@ -1,4 +1,5 @@
 import { Eyebrow, SectionContainer } from "../ui/UI";
+import { Headset, PhoneCall, ReceiptText, Truck, Wrench } from "lucide-react";
 
 import diagnostic from "../../assets/equip_diagnostic.png";
 import battery from "../../assets/equip_battery.png";
@@ -9,51 +10,31 @@ import toolkit from "../../assets/equip_toolkit.png";
 import safety from "../../assets/equip_safety.png";
 
 const steps = [
-  [
-    "◔",
-    "1",
-    <>
-      Call / Book
-      <br />
-      Service
-    </>,
-  ],
-  [
-    "▣",
-    "2",
-    <>
-      We Reach
-      <br />
-      You
-    </>,
-  ],
-  [
-    "🛠",
-    "3",
-    <>
-      Diagnose &
-      <br />
-      Service
-    </>,
-  ],
-  [
-    "▤",
-    "4",
-    <>
-      Digital Invoice
-      <br />
-      &amp; Record
-    </>,
-  ],
-  [
-    "⌂",
-    "5",
-    <>
-      Follow-up &
-      <br />
-      Support
-    </>,
-  ],
+  {
+    icon: PhoneCall,
+    title: "Call / Book",
+    text: "Call us or book online in a minute",
+  },
+  {
+    icon: Truck,
+    title: "We Reach You",
+    text: "Our mobile team comes to your location",
+  },
+  {
+    icon: Wrench,
+    title: "Diagnose & Service",
+    text: "Expert check-up and on-site repair",
+  },
+  {
+    icon: ReceiptText,
+    title: "Digital Invoice",
+    text: "Transparent bill & service record",
+  },
+  {
+    icon: Headset,
+    title: "Follow-up",
+    text: "Ongoing support after every visit",
+  },
 ];
 
 const equipment = [
@@ -132,118 +113,155 @@ const HowItWorks = () => {
         <div className="min-w-0">
           <Eyebrow>HOW IT WORKS</Eyebrow>
 
-          <div
+          <ol
             className="
               relative
-              mt-3
-              flex
-              items-start
-              justify-between
+              mt-4
+              grid
+              gap-4
+
+              sm:grid-cols-5
+              sm:gap-2
             "
           >
-            {/* Connecting line */}
+            {/* Connecting line (horizontal, sm+) */}
             <div
+              aria-hidden="true"
               className="
                 pointer-events-none
                 absolute
-                left-[9%]
-                right-[9%]
-                top-[23px]
-                border-t
-                border-dashed
-                border-[#75b99a]
+                left-[10%]
+                right-[10%]
+                top-6.5
+                hidden
+                h-0.5
+                rounded-full
+                bg-linear-to-r
+                from-brand-60/30
+                via-brand-60/60
+                to-brand-60/30
+
+                sm:block
               "
             />
 
-            {steps.map(([icon, number, label], index) => (
-              <div
-                key={number}
+            {steps.map(({ icon: Icon, title, text }, index) => (
+              <li
+                key={title}
                 className="
-                    relative
-                    z-10
-                    flex
-                    w-[19%]
-                    flex-col
-                    items-center
-                    text-center
-                  "
-              >
-                {/* Step icon */}
+                  group
+                  relative
+                  flex
+                  items-start
+                  gap-3
 
-                <div
-                  className="
+                  sm:flex-col
+                  sm:items-center
+                  sm:gap-0
+                  sm:text-center
+                "
+              >
+                {/* Connecting line (vertical, mobile) */}
+                {index < steps.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="
+                      absolute
+                      left-6.25
+                      top-13
+                      h-[calc(100%-36px)]
+                      w-0.5
+                      rounded-full
+                      bg-brand-60/40
+
+                      sm:hidden
+                    "
+                  />
+                )}
+
+                {/* Icon + number badge */}
+                <div className="relative z-10 shrink-0">
+                  <div
+                    className="
                       grid
-                      h-[46px]
-                      w-[46px]
+                      h-13
+                      w-13
                       place-items-center
                       rounded-full
-                      border
-                      border-[#d9ebf5]
-                      bg-[#edf6fb]
-                      text-[19px]
-                      font-bold
-                      text-[#0875a8]
+                      border-2
+                      border-brand-10
+                      bg-white
+                      text-brand-70
+                      shadow-[0_4px_12px_rgba(3,78,55,0.10)]
+                      transition-all
+                      duration-200
 
-                      sm:h-[52px]
-                      sm:w-[52px]
+                      group-hover:-translate-y-0.5
+                      group-hover:border-brand-70
+                      group-hover:bg-brand-70
+                      group-hover:text-white
                     "
-                >
-                  {icon}
-                </div>
+                  >
+                    <Icon size={22} strokeWidth={2} aria-hidden="true" />
+                  </div>
 
-                {/* Number */}
-
-                <strong
-                  className="
-                      mt-1
-                      block
-                      text-[13px]
+                  <span
+                    aria-hidden="true"
+                    className="
+                      absolute
+                      -right-1
+                      -top-1
+                      grid
+                      h-5
+                      w-5
+                      place-items-center
+                      rounded-full
+                      bg-brand-90
+                      text-[11px]
                       font-black
                       leading-none
-                      text-[#152627]
+                      text-brand-lime
+                      ring-2
+                      ring-white
                     "
-                >
-                  {number}
-                </strong>
+                  >
+                    {index + 1}
+                  </span>
+                </div>
 
-                {/* Label */}
-
-                <span
-                  className="
-                      mt-1
-                      block
-                      text-[12px]
-                      font-medium
+                {/* Text */}
+                <div className="min-w-0 pt-1 sm:pt-2">
+                  <h3
+                    className="
+                      text-[14px]
+                      font-black
                       leading-[1.2]
-                      text-[#152627]
+                      text-brand-ink
 
                       sm:text-[13px]
                     "
-                >
-                  {label}
-                </span>
-
-                {/* Arrow */}
-
-                {index < steps.length - 1 && (
-                  <span
-                    className="
-                        pointer-events-none
-                        absolute
-                        right-[-11%]
-                        top-[16px]
-                        z-20
-                        text-[16px]
-                        font-bold
-                        text-[#149260]
-                      "
                   >
-                    →
-                  </span>
-                )}
-              </div>
+                    <span className="sr-only">Step {index + 1}: </span>
+                    {title}
+                  </h3>
+
+                  <p
+                    className="
+                      mt-0.5
+                      text-[13px]
+                      leading-[1.35]
+                      text-brand-ink/60
+
+                      sm:mt-1
+                      sm:text-[12px]
+                    "
+                  >
+                    {text}
+                  </p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
 
         {/* EQUIPPED WITH */}
@@ -278,6 +296,7 @@ const HowItWorks = () => {
               <div
                 key={index}
                 className="
+                  group
                   min-w-0
                   text-center
                 "
@@ -287,26 +306,30 @@ const HowItWorks = () => {
                 <div
                   className="
                     flex
-                    h-[64px]
-
-                    sm:h-[70px]
+                    h-20
                     w-full
                     items-center
                     justify-center
                     overflow-hidden
-                    rounded-[3px]
-                    bg-[#f5f8f7]
+                    rounded-sm
+                    bg-[radial-gradient(circle_at_50%_55%,#ffffff_0%,#eef5f1_60%,#e1ece6_100%)]
+                    p-1
                   "
                 >
                   <img
                     src={image}
                     alt=""
+                    loading="lazy"
                     className="
-                      h-[58px]
-
-                      sm:h-[64px]
+                      h-full
                       w-full
                       object-contain
+                      mix-blend-multiply
+                      drop-shadow-[0_4px_6px_rgba(21,38,39,0.18)]
+                      transition-transform
+                      duration-300
+                      ease-out
+                      group-hover:scale-110
                     "
                   />
                 </div>
