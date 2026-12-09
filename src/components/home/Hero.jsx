@@ -1,11 +1,11 @@
 import { SectionContainer, Button, Eyebrow } from "../ui/UI";
 
 import heroVisual from "../../assets/hero_visual.webp";
-import iconEv from "../../assets/icon_ev.png";
-import iconDrone from "../../assets/icon_drone.png";
-import iconSolar from "../../assets/icon_solar.png";
-import iconBattery from "../../assets/icon_battery.png";
-import iconRepair from "../../assets/icon_repair.png";
+import iconEv from "../../assets/icons/svg/ev_car.svg";
+import iconDrone from "../../assets/icons/svg/drone.svg";
+import iconSolar from "../../assets/icons/svg/solar.svg";
+import iconBattery from "../../assets/icons/svg/battery.svg";
+import iconRepair from "../../assets/icons/svg/repair.svg";
 
 const services = [
   {
@@ -199,8 +199,9 @@ const Hero = () => {
               flex
               items-start
               justify-center
-              gap-1
+              gap-0.5
 
+              sm:gap-1
               lg:justify-start
               lg:gap-2.5
             "
@@ -209,40 +210,71 @@ const Hero = () => {
               <div
                 key={service.title}
                 className="
-                  w-[clamp(42px,14vw,58px)]
-                  shrink-0
+                  group
+                  w-16
+                  min-w-0
+                  shrink
                   text-center
+
+                  sm:w-18
+                  lg:w-17
+                  lg:shrink-0
                 "
               >
+                {/* Whole-pixel sizes (no vw/% math, no transforms) keep the SVG crisp */}
                 <div
                   className="
                     mx-auto
-                    h-[clamp(42px,14vw,57px)]
-                    w-[clamp(42px,14vw,57px)]
+                    grid
+                    h-12
+                    w-12
+                    place-items-center
                     overflow-hidden
                     rounded-full
-                    bg-brand-5
+                    p-1
+                    shadow-[0_4px_12px_rgba(3,78,55,0.12)]
+                    transition-shadow
+                    duration-200
+
+                    group-hover:shadow-[0_6px_18px_rgba(3,78,55,0.28)]
+
+                    sm:h-14
+                    sm:w-14
+                    sm:p-1.5
+                    lg:h-15
+                    lg:w-15
                   "
                 >
                   <img
                     src={service.image}
                     alt=""
+                    width="48"
+                    height="48"
+                    decoding="async"
+                    draggable="false"
                     className="
+                      block
                       h-full
                       w-full
-                      object-cover
+                      object-contain
+                      select-none
                     "
                   />
                 </div>
 
                 <span
                   className="
+                    -mx-2
                     mt-1
                     block
-                    text-[12px]
+                    text-[10px]
                     font-extrabold
                     leading-[1.15]
+                    tracking-[-0.1px]
                     text-brand-ink
+
+                    sm:text-[12px]
+                    sm:tracking-normal
                   "
                 >
                   {service.title}

@@ -2,12 +2,12 @@ import { SectionContainer, Eyebrow, Button } from "../ui/UI";
 
 import impact from "../../assets/impact.png";
 import franchise from "../../assets/franchise.png";
-import farmerIcon from "../../assets/e_rickshaw.png";
-import eRickshawIcon from "../../assets/rural_entrepreneures.png";
-import evOwnerIcon from "../../assets/farmer.png";
-import entrepreneurIcon from "../../assets/household.png";
-import institutionIcon from "../../assets/school_and_institutions.png";
-import householdIcon from "../../assets/ev_owners.png";
+import farmerIcon from "../../assets/icons/svg/farmer.svg";
+import eRickshawIcon from "../../assets/icons/svg/eRickshawDriver.svg";
+import evOwnerIcon from "../../assets/icons/svg/evOwner.svg";
+import entrepreneurIcon from "../../assets/icons/svg/entrepreneur.svg";
+import institutionIcon from "../../assets/icons/svg/school_and_institutions.svg";
+import householdIcon from "../../assets/icons/svg/household.svg";
 
 const useCases = [
   [
@@ -161,13 +161,15 @@ const ImpactSection = () => {
               mt-3
               grid
               grid-cols-3
-              gap-4
+              gap-x-3
+              gap-y-4
             "
           >
             {useCases.map(([icon, alt, text]) => (
               <div
                 key={alt}
                 className="
+                  group
                   text-center
                   text-[12px]
                   font-bold
@@ -175,11 +177,46 @@ const ImpactSection = () => {
                   text-ink
                 "
               >
-                <img
-                  src={icon}
-                  alt={alt}
-                  className="mx-auto mb-1 h-12 w-12 rounded-full object-contain"
-                />
+                {/* Whole-pixel tile; multiply blends the SVG's white bg into the tint */}
+                <div
+                  className="
+                    mx-auto
+                    mb-1
+                    grid
+                    h-16
+                    w-16
+                    place-items-center
+                    overflow-hidden
+                    rounded-xl
+                    bg-brand-5
+                    p-0.5
+                    ring-1
+                    ring-brand-10
+                    transition-shadow
+                    duration-200
+
+                    group-hover:shadow-[0_6px_16px_rgba(3,78,55,0.18)]
+                    group-hover:ring-brand-60/50
+                  "
+                >
+                  <img
+                    src={icon}
+                    alt=""
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                    className="
+                      block
+                      h-full
+                      w-full
+                      object-contain
+                      mix-blend-multiply
+                      select-none
+                    "
+                  />
+                </div>
 
                 {text}
               </div>
