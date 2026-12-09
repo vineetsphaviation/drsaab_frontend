@@ -40,7 +40,7 @@ import {
   Eyebrow,
   SectionContainer,
 } from "../components/ui/UI";
-import panchayatHeroBg from "../assets/images/panchayat_hero_bg.png";
+import panchayatHeroBg from "../assets/images/pages/panchayat-hero.webp";
 import PanchayatModalForm from "../components/forms/PanchayatModalForm";
 import { getFormErrorMessages } from "../components/forms/fields/formErrorUtils";
 import { useCreatePartnerApplicationMutation } from "../features/partnerApplications/partnerApplicationApi";

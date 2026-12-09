@@ -27,7 +27,7 @@ import {
   SectionContainer,
 } from "../components/ui/UI";
 
-import supprtImage from "../assets/images/contact_us_hero.png";
+import supprtImage from "../assets/images/pages/contact-us-hero.webp";
 import ContactUsForm from "../components/forms/ContactUsForm";
 import { getFormErrorMessages } from "../components/forms/fields/formErrorUtils";
 import { useCreateContactEnquiryMutation } from "../features/contactEnquiries/contactEnquiryApi";

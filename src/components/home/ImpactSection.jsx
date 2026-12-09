@@ -1,13 +1,13 @@
 import { SectionContainer, Eyebrow, Button } from "../ui/UI";
 
-import impact from "../../assets/impact.png";
-import franchise from "../../assets/franchise.png";
-import farmerIcon from "../../assets/icons/svg/farmer.svg";
-import eRickshawIcon from "../../assets/icons/svg/eRickshawDriver.svg";
-import evOwnerIcon from "../../assets/icons/svg/evOwner.svg";
-import entrepreneurIcon from "../../assets/icons/svg/entrepreneur.svg";
-import institutionIcon from "../../assets/icons/svg/school_and_institutions.svg";
-import householdIcon from "../../assets/icons/svg/household.svg";
+import impact from "../../assets/images/home/impact.webp";
+import franchise from "../../assets/images/home/franchise.webp";
+import farmerIcon from "../../assets/icons/use-cases/farmer.webp";
+import eRickshawIcon from "../../assets/icons/use-cases/e-rickshaw-driver.webp";
+import evOwnerIcon from "../../assets/icons/use-cases/ev-owner.webp";
+import entrepreneurIcon from "../../assets/icons/use-cases/rural-entrepreneur.webp";
+import institutionIcon from "../../assets/icons/use-cases/school-institution.webp";
+import householdIcon from "../../assets/icons/use-cases/household.webp";
 
 const useCases = [
   [
@@ -73,6 +73,10 @@ const ImpactSection = () => {
         >
           <img
             src={impact}
+            loading="lazy"
+            decoding="async"
+            width="1000"
+            height="562"
             alt=""
             className="
               absolute
@@ -239,6 +243,10 @@ const ImpactSection = () => {
         >
           <img
             src={franchise}
+            loading="lazy"
+            decoding="async"
+            width="1000"
+            height="562"
             alt=""
             className="
               absolute

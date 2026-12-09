@@ -2,10 +2,10 @@ import { SectionContainer, Eyebrow, Button } from "../ui/UI";
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, Phone, Wrench } from "lucide-react";
 
-import evService from "../../assets/ev_service.webp";
-import droneService from "../../assets/drone_service.webp";
-import solarService from "../../assets/solar_service.webp";
-import batteryService from "../../assets/battery_service.webp";
+import evService from "../../assets/images/services/ev.webp";
+import droneService from "../../assets/images/services/drone.webp";
+import solarService from "../../assets/images/services/solar-inverter.webp";
+import batteryService from "../../assets/images/services/battery.webp";
 
 const services = [
   [

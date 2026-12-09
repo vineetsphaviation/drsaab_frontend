@@ -28,7 +28,7 @@ import {
   SectionContainer,
   CircleIcon,
 } from "../components/ui/UI";
-import howItWorksBg from "../assets/images/how_it_works_bg.png";
+import howItWorksBg from "../assets/images/pages/how-it-works-hero.webp";
 
 // CUSTOMER BENEFITS
 const CUSTOMER_BENEFITS = [

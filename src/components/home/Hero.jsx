@@ -1,11 +1,11 @@
 import { SectionContainer, Button, Eyebrow } from "../ui/UI";
 
-import heroVisual from "../../assets/hero_visual.webp";
-import iconEv from "../../assets/icons/svg/ev_car.svg";
-import iconDrone from "../../assets/icons/svg/drone.svg";
-import iconSolar from "../../assets/icons/svg/solar.svg";
-import iconBattery from "../../assets/icons/svg/battery.svg";
-import iconRepair from "../../assets/icons/svg/repair.svg";
+import heroVisual from "../../assets/images/home/hero.webp";
+import iconEv from "../../assets/icons/services/ev.webp";
+import iconDrone from "../../assets/icons/services/drone.webp";
+import iconSolar from "../../assets/icons/services/solar-inverter.webp";
+import iconBattery from "../../assets/icons/services/battery.webp";
+import iconRepair from "../../assets/icons/services/repair.webp";
 
 const services = [
   {
@@ -50,6 +50,10 @@ const Hero = () => {
         <img
           src={heroVisual}
           alt=""
+          width="1600"
+          height="893"
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-brand-5/95 via-brand-5/85 to-brand-5/60" />
@@ -69,6 +73,10 @@ const Hero = () => {
         <img
           src={heroVisual}
           alt="Dr. Saab Panchayat service-on-wheels"
+          width="1600"
+          height="893"
+          fetchPriority="high"
+          decoding="async"
           className="
             h-full
             w-full

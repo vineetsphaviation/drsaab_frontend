@@ -34,7 +34,7 @@ import {
   SectionContainer,
 } from "../components/ui/UI";
 
-import urbanCityLandscape from "../assets/images/urban_city_landscape.png";
+import urbanCityLandscape from "../assets/images/pages/urban-partner-hero.webp";
 import PanchayatModalForm from "../components/forms/PanchayatModalForm";
 import { useCreatePartnerApplicationMutation } from "../features/partnerApplications/partnerApplicationApi";
 

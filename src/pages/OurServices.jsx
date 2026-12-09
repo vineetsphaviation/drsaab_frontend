@@ -33,7 +33,7 @@ import {
   CircleIcon,
 } from "../components/ui/UI";
 
-import heroImageServices from "../assets/images/our_services_image.png";
+import heroImageServices from "../assets/images/pages/our-services-hero.webp";
 import ServiceRequestForm from "../components/forms/ServiceRequestForm";
 import { getFormErrorMessages } from "../components/forms/fields/formErrorUtils";
 import { useCreateServiceRequestMutation } from "../features/serviceRequests/serviceRequestApi";

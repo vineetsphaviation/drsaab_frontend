@@ -1,13 +1,13 @@
 import { Eyebrow, SectionContainer } from "../ui/UI";
 import { Headset, PhoneCall, ReceiptText, Truck, Wrench } from "lucide-react";
 
-import diagnostic from "../../assets/equip_diagnostic.png";
-import battery from "../../assets/equip_battery.png";
-import evCharger from "../../assets/equip_evcharger.png";
-import drone from "../../assets/equip_drone.png";
-import solar from "../../assets/equip_solar.png";
-import toolkit from "../../assets/equip_toolkit.png";
-import safety from "../../assets/equip_safety.png";
+import diagnostic from "../../assets/images/equipment/diagnostic-tools.png";
+import battery from "../../assets/images/equipment/battery-tester.png";
+import evCharger from "../../assets/images/equipment/ev-charger.png";
+import drone from "../../assets/images/equipment/drone-charger.png";
+import solar from "../../assets/images/equipment/solar-testing-kit.png";
+import toolkit from "../../assets/images/equipment/tool-kit.png";
+import safety from "../../assets/images/equipment/safety-equipment.png";
 
 const steps = [
   {

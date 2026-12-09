@@ -33,7 +33,7 @@ import {
   SectionContainer,
 } from "../components/ui/UI";
 
-import aboutHero from "../assets/images/about_hero.png";
+import aboutHero from "../assets/images/pages/about-us-hero.webp";
 
 const missionPoints = [
   {
